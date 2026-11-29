@@ -9,3 +9,14 @@ Newest entry last. Each entry: date · item · outcome · what was learned · su
   deletion are blocked, and nobody can bypass.
 - Baseline: 46 tests pass (`python -m pytest -q`, Python 3.12).
 - Next: the first weekly run takes backlog item 1.
+
+## 2026-11-29 · Record the reviewer in `resolve_manual_review()`
+
+- Outcome: draft pull request opened. `PaymentState` gains optional `resolved_by` and `resolved_at`;
+  `resolve_manual_review()` sets them; `payment_states` gets two nullable columns, and `init_db()`
+  adds them to databases created earlier. Tests: 46 -> 51, all pass. Codex review found that resolving on an older database failed before migration; `resolve_manual_review()` now calls `init_db()` itself.
+- Learned: `resolved_by` was accepted but dropped, so the record could not say who decided. The
+  pipeline writes a fresh `PaymentState` on every event, so a later event for the same payment
+  clears the reviewer fields (and status); I left that behaviour alone.
+- Next: backlog item 2, tests for `resolve_manual_review()` (the ValueError cases and the FC011
+  UTC regression test are not covered yet).
