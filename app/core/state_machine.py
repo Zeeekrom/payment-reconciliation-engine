@@ -29,7 +29,7 @@ human-reviewed and approved by Evan).
 from collections import Counter
 from datetime import datetime, timezone
 
-from app.core.db import get_connection, get_payment_state, upsert_payment_state
+from app.core.db import get_connection, get_payment_state, init_db, upsert_payment_state
 from app.core.events import PaymentState, PaymentStatus
 from app.core.validation import NormalizedOutcome
 
@@ -112,6 +112,7 @@ def resolve_manual_review(
 
     conn = get_connection(db_path)
     try:
+        init_db(conn)  # Idempotent; adds the resolved_by/resolved_at columns to databases created earlier
         current_state = get_payment_state(conn, payment_id)
         if current_state is None:
             raise ValueError(f"Order does not exist: {payment_id}")

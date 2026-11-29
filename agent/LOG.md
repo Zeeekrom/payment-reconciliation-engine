@@ -14,7 +14,7 @@ Newest entry last. Each entry: date · item · outcome · what was learned · su
 
 - Outcome: draft pull request opened. `PaymentState` gains optional `resolved_by` and `resolved_at`;
   `resolve_manual_review()` sets them; `payment_states` gets two nullable columns, and `init_db()`
-  adds them to databases created earlier. Tests: 46 -> 50, all pass.
+  adds them to databases created earlier. Tests: 46 -> 51, all pass. Codex review found that resolving on an older database failed before migration; `resolve_manual_review()` now calls `init_db()` itself.
 - Learned: `resolved_by` was accepted but dropped, so the record could not say who decided. The
   pipeline writes a fresh `PaymentState` on every event, so a later event for the same payment
   clears the reviewer fields (and status); I left that behaviour alone.

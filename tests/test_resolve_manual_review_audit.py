@@ -78,12 +78,25 @@ def test_init_db_adds_columns_to_an_older_database(tmp_path):
     )
     raw.commit()
     raw.close()
+    # No init_db() first: resolving must migrate the older schema itself.
+    resolve_manual_review("p1", "approve_success", "carol", db_path=db)
+    stored = _load(db)
+    assert stored.status == PaymentStatus.RECONCILED_SUCCESS
+    assert stored.resolved_by == "carol"
+
+
+def test_init_db_is_idempotent_on_older_database(tmp_path):
+    db = str(tmp_path / "old2.db")
+    raw = sqlite3.connect(db)
+    raw.execute(
+        "CREATE TABLE payment_states (payment_id TEXT PRIMARY KEY, status TEXT NOT NULL,"
+        " source_event_ids TEXT NOT NULL, last_updated TEXT NOT NULL)"
+    )
+    raw.commit()
+    raw.close()
     conn = get_connection(db)
     try:
         init_db(conn)
-        init_db(conn)  # idempotent
+        init_db(conn)
     finally:
         conn.close()
-    assert _load(db).resolved_by is None
-    resolve_manual_review("p1", "approve_success", "carol", db_path=db)
-    assert _load(db).resolved_by == "carol"
