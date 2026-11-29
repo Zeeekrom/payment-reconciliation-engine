@@ -3,7 +3,7 @@
 Work top to bottom, one item per week. Tick an item only in the pull request that does it, so it
 stays open if the pull request is closed. The owner may reorder, add or remove items.
 
-- [ ] **Record the reviewer in `resolve_manual_review()`.** `app/core/state_machine.py` accepts
+- [x] **Record the reviewer in `resolve_manual_review()`.** `app/core/state_machine.py` accepts
   `resolved_by` but never stores it, so the record cannot say who made the decision. Store who
   decided and when, with tests. Keep all other behaviour the same.
 - [ ] **Test `resolve_manual_review()`.** Both decisions, the three `ValueError` cases, and a

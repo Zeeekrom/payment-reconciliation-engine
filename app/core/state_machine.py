@@ -120,6 +120,7 @@ def resolve_manual_review(
             raise ValueError(f"Order status is not NEEDS_REVIEW, current status: {current_state.status}")
 
         new_status = PaymentStatus.RECONCILED_SUCCESS if decision == "approve_success" else PaymentStatus.RECONCILED_FAILED
+        resolved_at = datetime.now(timezone.utc)
         new_state = PaymentState(
             payment_id=payment_id,
             status=new_status,
@@ -131,7 +132,10 @@ def resolve_manual_review(
             # adapters by 8-10 hours (depending on the machine's timezone). Mixing two different
             # timezone semantics of timestamps within the same payment_states table would cause
             # incorrect time-difference calculations when investigating payment disputes.
-            last_updated=datetime.now(timezone.utc),
+            last_updated=resolved_at,
+            # Previously resolved_by was accepted but never stored; now record who decided and when.
+            resolved_by=resolved_by,
+            resolved_at=resolved_at,
         )
 
         upsert_payment_state(conn, new_state)
