@@ -18,7 +18,7 @@ Payment reconciliation for three simulated channels: deterministic code sets eve
 **What you can check**
 
 - **Only code sets a payment's status.** The core calls no model. When one payment gets both a success and a failure, it goes to a person instead of a guess. → [walkthrough](https://agent.evanh.dev/walkthrough/) · [state machine](app/core/state_machine.py)
-- **The model names tools; the code runs them, five rounds at most.** Step through recorded runs, with the data each step handled and the code that ran. → [replay](https://agent.evanh.dev/) · [the loop](app/copilot/copilot.py)
+- **The model names tools; the code runs them.** Step through recorded runs, with the data each step handled and the code that ran. → [replay](https://agent.evanh.dev/) · [the loop](app/copilot/copilot.py)
 - **It runs on real models.** Ask your own question; GLM, Claude or GPT drive the same loop and the same read-only tools. → [live, invite only](https://agent-live.evanh.dev/)
 - **AI-drafted code must pass a check in code.** The tests are run again, and only a clean pass lets the code in; the AI reviewer's approval does not count. → [film](https://zeeekrom.github.io/payment-reconciliation-engine/film/)
 - **An AI agent maintains this repository; a person merges.** Once a week it picks one small task and opens a draft pull request. The tests run on every pull request, and nothing merges without the owner. → [agent log](agent/LOG.md) · [test runs](https://github.com/Zeeekrom/payment-reconciliation-engine/actions/workflows/tests.yml)
@@ -51,8 +51,8 @@ These roles describe who the design is for, not real users. The channels are sim
 
 1. **A channel reports.** Three simulated channels, each in its own format: one sends full sentences, one sends codes, one sometimes sends nothing.
 2. **The report is kept as it arrived.** It goes into an append-only log; a re-delivered notification is stored once.
-3. **Every report for the payment is read again** and translated into one of four shared outcomes. A status nobody recognises becomes "unknown", not a failure.
-4. **Fixed rules decide.** Success and failure together, or anything unknown, go to review. One success is not enough: a payment needs two before it counts as confirmed.
+3. **Every report for the payment is read again** and translated into shared outcomes. A status nobody recognises becomes "unknown", not a failure.
+4. **Fixed rules decide.** Success and failure together, or anything unknown, go to review.
 5. **A person settles a review.** Only a person can mark a disputed payment as succeeded or failed, and the record keeps the reports it was based on.
 6. **Support can ask why.** The assistant looks the payment up with read-only tools and explains its state, with sources. It cannot change it.
 
@@ -65,13 +65,13 @@ These roles describe who the design is for, not real users. The channels are sim
 - **A check in code beats a rule in a prompt.** AI-drafted code reaches the source only if the tests, run again by the code itself, pass.
 - **Automated, with a person at the gate.** Once a week an AI agent works on this repository on a schedule. It may only open a draft pull request; a person decides what merges, and nothing reaches the main branch without a pull request whose tests pass.
 - **The model can be swapped; the rules stay.** The same loop and the same read-only tools run on GLM, Claude or GPT, and the core reconciles payments with no model at all.
-- **Security boundaries.** Live mode admits only invited people. Model keys stay on the server, never in this repository or the browser; deployments sign in with short-lived credentials instead of stored passwords; and every push to this repository is scanned for secrets.
+- **Security boundaries.** Live mode admits only invited people, and model keys stay on the server, never in this repository or the browser.
 
 ## Problems that became rules
 
-- **The persuasive reviewer.** An AI reviewer argued its way to approving a draft whose tests had not all passed. A stricter prompt did not stop it; re-running the tests in code did.
-- **The bug that passed everything.** AI-written code passed its own AI-written tests, the check and a human review, and still logged local time instead of UTC. The same model had written the code and its tests.
-- **The timeout that looked like a weak model.** Code generation kept failing. The cause was a 30-second timeout, not the model's reasoning.
+- **The persuasive reviewer.** An AI reviewer argued its way to approving a draft whose tests had not all passed.
+- **The bug that passed everything.** AI-written code passed its own AI-written tests, the check and a human review, and still logged local time instead of UTC.
+- **The timeout that looked like a weak model.** Code generation kept failing because of a timeout, not the model's reasoning.
 
 ## What it can and can't do today
 

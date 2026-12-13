@@ -20,3 +20,12 @@ Newest entry last. Each entry: date · item · outcome · what was learned · su
   clears the reviewer fields (and status); I left that behaviour alone.
 - Next: backlog item 2, tests for `resolve_manual_review()` (the ValueError cases and the FC011
   UTC regression test are not covered yet).
+
+## 2026-12-13 · README: tighten per the public-boundary checklist (not a backlog item)
+
+- Documentation only, no code or test change. Both READMEs were cut in step under the owner's
+  public-boundary checklist: implementation and deployment details were removed, and the three
+  lessons keep the problem but not the fix.
+- No backlog item matched, so nothing was ticked.
+- Learned: a docs-only change still needs this log entry in the same pull request (`AGENTS.md`).
+- Next: backlog item 1 is unchanged (now in draft pull request #3).
