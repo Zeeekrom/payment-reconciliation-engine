@@ -4,6 +4,11 @@
 
 Payment reconciliation for three simulated channels: deterministic code sets every status; AI only reads, explains and drafts.
 
+> [!IMPORTANT]
+> **Invite-only reading room: the full write-up of this project.** Design notes, diagrams, data and selected code that this page leaves out. First time here? Request access first: sign-in codes go only to approved emails.
+>
+> [![Request access](https://img.shields.io/badge/Request%20access-f0b44c?style=for-the-badge)](https://invite.evanh.dev/request/) [![Already approved? Sign in →](https://img.shields.io/badge/Already%20approved%3F%20Sign%20in%20%E2%86%92-2d5aa0?style=for-the-badge)](https://invite.evanh.dev/p9/)
+
 <table>
 <tr>
 <td align="center" width="50%"><a href="https://zeeekrom.github.io/payment-reconciliation-engine/film/"><img src="film/preview.jpg" alt="Passed Everything, a narrated engineering investigation of this project"></a><br><b>Film</b> · 3:57</td>
