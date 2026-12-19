@@ -43,3 +43,6 @@ class PaymentState(BaseModel):
     # the data, and a single SQLite column can't hold a "list of objects".
     source_event_ids: list[str]  # Store only event_id; look up RawChannelEvent by ID for raw content
     last_updated: datetime
+    # Set only when a person resolved a NEEDS_REVIEW payment (resolve_manual_review()); None otherwise.
+    resolved_by: str | None = None
+    resolved_at: datetime | None = None
