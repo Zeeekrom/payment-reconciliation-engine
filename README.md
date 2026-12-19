@@ -2,7 +2,17 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Payment reconciliation for three simulated channels: deterministic code sets every status; AI only reads, explains and drafts.
+Payment reconciliation for three simulated channels: deterministic code sets every status; AI only reads, explains and drafts. **Prototype**: simulated channels, no real payments.
+
+| | |
+|---|---|
+| **Problem** | A business that takes payments through several providers has to settle each payment from reports it does not control: different formats, repeated notices, channels that disagree or go silent. And if AI helps, something has to stop it from changing a payment's status. |
+| **What I built** | A reconciliation engine for three simulated channels: an append-only log of every report as it arrived, and fixed rules that mark each payment confirmed, failed, pending or "needs review", where only a person can settle a review. On top: a read-only assistant that answers "what happened to this payment?" on GLM, Claude or GPT, and an AI development team whose code lands only through a check run in code. |
+| **Key choice** | No AI model in the core: a payment's status comes only from code, and conflicting or unknown signals go to a person instead of a guess. For AI-written code, the gate is the test run's result, re-run by code, not the AI reviewer's approval, because an AI reviewer had once argued its way to approving a draft whose tests had not all passed. |
+| **Results** | The same "why is this payment stuck?" question, asked through the same loop and read-only tools to three vendors' models: 3 of 3 answered correctly (live run, 20 Nov 2026). Across five runs of the same task, the gate let 0 failing AI drafts through. An independent test round ([T3](https://github.com/Zeeekrom/ai-verification-evaluation-showcase)) found 2 defects, both fixed; the tests now catch all 107 small bugs planted to test them. |
+| **My part, AI's part** | I wrote the payment core by hand; from the assistant onwards, AI coding agents (Claude Code, Codex) wrote the code. I set the spec and the rules, decided how each result is checked, and accepted or rejected every change. Here, a draft from the AI team lands only if the tests, re-run by code, pass, and nothing merges without me. |
+| **What went wrong, and limits** | AI-written code passed its own AI-written tests, the check and my review, and still logged local time instead of UTC; connecting it to a real endpoint two days later exposed it, and it was fixed. The film is about it. Limits: the channels are simulated; there is no login or user roles; refunds go to review; it cannot yet tell a genuine double charge from a re-delivered notice; nothing checks the assistant's answers automatically. |
+| **Tools** | Python (FastAPI) · GLM, Claude and GPT APIs · Azure · Cloudflare · GitHub Actions |
 
 > [!IMPORTANT]
 > **Invite-only reading room: the full write-up of this project.** Design notes, diagrams, data and selected code that this page leaves out. First time here? Request access first: sign-in codes go only to approved emails.
