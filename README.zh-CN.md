@@ -14,10 +14,7 @@
 | **出过的问题和局限** | AI 写的代码通过了 AI 自己写的测试、检查和我的审查，结果还是把本地时间当成 UTC 记了下来；两天后接上真实接口才暴露，已修好。公开的短片讲的就是这件事。局限：渠道是模拟的；没有登录和用户角色；退款交给人复核；分不清真正的重复扣款和重发的通知；助手的回答没有自动检查。 |
 | **用了什么** | Python（FastAPI）· GLM、Claude、GPT 的 API · Azure · Cloudflare · GitHub Actions |
 
-> [!IMPORTANT]
-> **受邀资料室：这个项目的完整介绍。** 有本页没放的设计说明、结构图、数据和关键代码。第一次来请先申请，获批的邮箱才收得到登录验证码。
->
-> [![申请查看](https://img.shields.io/badge/%E7%94%B3%E8%AF%B7%E6%9F%A5%E7%9C%8B-f0b44c?style=for-the-badge)](https://invite.evanh.dev/zh/request/) [![已获批准？登录 →](https://img.shields.io/badge/%E5%B7%B2%E8%8E%B7%E6%89%B9%E5%87%86%EF%BC%9F%E7%99%BB%E5%BD%95%20%E2%86%92-2d5aa0?style=for-the-badge)](https://invite.evanh.dev/zh/p9/)
+> 这个项目更完整的介绍（设计说明、结构图、数据和关键代码）随求职材料附上，也可以[找我要](https://invite.evanh.dev/zh/request/)。
 
 <table>
 <tr>
