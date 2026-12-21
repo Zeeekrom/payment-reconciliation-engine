@@ -45,10 +45,17 @@ def init_db(conn: sqlite3.Connection) -> None:
             payment_id TEXT PRIMARY KEY,
             status TEXT NOT NULL,
             source_event_ids TEXT NOT NULL,
-            last_updated TEXT NOT NULL
+            last_updated TEXT NOT NULL,
+            resolved_by TEXT,
+            resolved_at TEXT
         )
         """
     )
+    # Databases created before the reviewer was recorded lack these two columns; add them.
+    existing = {row["name"] for row in conn.execute("PRAGMA table_info(payment_states)")}
+    for column in ("resolved_by", "resolved_at"):
+        if column not in existing:
+            conn.execute(f"ALTER TABLE payment_states ADD COLUMN {column} TEXT")
     conn.commit()
 
 
@@ -96,18 +103,23 @@ def get_events_for_payment(conn: sqlite3.Connection, payment_id: str) -> list[Ra
 def upsert_payment_state(conn: sqlite3.Connection, state: PaymentState) -> None:
     conn.execute(
         """
-        INSERT INTO payment_states (payment_id, status, source_event_ids, last_updated)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO payment_states
+            (payment_id, status, source_event_ids, last_updated, resolved_by, resolved_at)
+        VALUES (?, ?, ?, ?, ?, ?)
         ON CONFLICT(payment_id) DO UPDATE SET
             status = excluded.status,
             source_event_ids = excluded.source_event_ids,
-            last_updated = excluded.last_updated
+            last_updated = excluded.last_updated,
+            resolved_by = excluded.resolved_by,
+            resolved_at = excluded.resolved_at
         """,
         (
             state.payment_id,
             state.status.value,
             json.dumps(state.source_event_ids),
             state.last_updated.isoformat(),
+            state.resolved_by,
+            state.resolved_at.isoformat() if state.resolved_at else None,
         ),
     )
     conn.commit()
@@ -124,4 +136,6 @@ def get_payment_state(conn: sqlite3.Connection, payment_id: str) -> PaymentState
         status=PaymentStatus(row["status"]),
         source_event_ids=json.loads(row["source_event_ids"]),
         last_updated=datetime.fromisoformat(row["last_updated"]),
+        resolved_by=row["resolved_by"],
+        resolved_at=datetime.fromisoformat(row["resolved_at"]) if row["resolved_at"] else None,
     )
