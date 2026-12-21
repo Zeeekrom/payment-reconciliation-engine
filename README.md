@@ -14,7 +14,10 @@ Payment reconciliation for three simulated channels: deterministic code sets eve
 | **What went wrong, and limits** | AI-written code passed its own AI-written tests, the check and my review, and still logged local time instead of UTC; connecting it to a real endpoint two days later exposed it, and it was fixed. The film is about it. Limits: the channels are simulated; there is no login or user roles; refunds go to review; it cannot yet tell a genuine double charge from a re-delivered notice; nothing checks the assistant's answers automatically. |
 | **Tools** | Python (FastAPI) · GLM, Claude and GPT APIs · Azure · Cloudflare · GitHub Actions |
 
-> A fuller write-up of this project (design notes, diagrams, data and selected code) comes with my job applications, or [ask me for it](https://invite.evanh.dev/request/).
+> [!IMPORTANT]
+> **Want the full project materials?** Design notes, diagrams, data and selected code. If you have my résumé, click “Project notes” in it to read them; or leave your email and I'll open them for you.
+>
+> [![Ask for the materials](https://img.shields.io/badge/Ask%20for%20the%20materials-f0b44c?style=for-the-badge)](https://invite.evanh.dev/request/) [![Already have access? Sign in →](https://img.shields.io/badge/Already%20have%20access%3F%20Sign%20in%20%E2%86%92-2d5aa0?style=for-the-badge)](https://invite.evanh.dev/p9/)
 
 <table>
 <tr>
