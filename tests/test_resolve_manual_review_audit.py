@@ -3,6 +3,8 @@
 import sqlite3
 from datetime import datetime, timezone
 
+import pytest
+
 from app.core.db import get_connection, get_payment_state, init_db, upsert_payment_state
 from app.core.events import PaymentState, PaymentStatus
 from app.core.state_machine import resolve_manual_review
@@ -56,6 +58,17 @@ def test_approve_failed_records_reviewer(tmp_path):
     stored = _load(db)
     assert stored.status == PaymentStatus.RECONCILED_FAILED
     assert stored.resolved_by == "bob"
+
+
+@pytest.mark.parametrize("reviewer", ["", "   "])
+def test_blank_reviewer_is_rejected_and_nothing_changes(tmp_path, reviewer):
+    db = str(tmp_path / "t.db")
+    _seed_review(db)
+    with pytest.raises(ValueError):
+        resolve_manual_review("p1", "approve_success", reviewer, db_path=db)
+    stored = _load(db)
+    assert stored.status == PaymentStatus.NEEDS_REVIEW
+    assert stored.resolved_by is None
 
 
 def test_unreviewed_state_has_no_reviewer(tmp_path):

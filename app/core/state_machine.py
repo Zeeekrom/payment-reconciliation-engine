@@ -104,11 +104,14 @@ def resolve_manual_review(
         The updated PaymentState
 
     Raises:
-        ValueError: If the order does not exist, its status is not NEEDS_REVIEW, or the
-            decision is invalid
+        ValueError: If the order does not exist, its status is not NEEDS_REVIEW, the
+            decision is invalid, or the reviewer is empty or blank
     """
     if decision not in ("approve_success", "approve_failed"):
         raise ValueError(f"Invalid decision parameter: {decision}. Must be 'approve_success' or 'approve_failed'")
+    # An empty name used to pass, so a review could be settled with nobody on record.
+    if not resolved_by or not resolved_by.strip():
+        raise ValueError("resolved_by must name the reviewer")
 
     conn = get_connection(db_path)
     try:

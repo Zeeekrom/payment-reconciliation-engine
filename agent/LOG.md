@@ -21,11 +21,27 @@ Newest entry last. Each entry: date · item · outcome · what was learned · su
 - Next: backlog item 2, tests for `resolve_manual_review()` (the ValueError cases and the FC011
   UTC regression test are not covered yet).
 
-## 2026-12-13 · README: tighten per the public-boundary checklist (not a backlog item)
+## 2026-12-13 · README: shorter (not a backlog item)
 
-- Documentation only, no code or test change. Both READMEs were cut in step under the owner's
-  public-boundary checklist: implementation and deployment details were removed, and the three
-  lessons keep the problem but not the fix.
+- Documentation only, no code or test change. Both READMEs were shortened in step.
 - No backlog item matched, so nothing was ticked.
 - Learned: a docs-only change still needs this log entry in the same pull request (`AGENTS.md`).
-- Next: backlog item 1 is unchanged (now in draft pull request #3).
+- Next: backlog item 1 is unchanged.
+
+## 2026-12-31 · README: shorter and more exact (not a backlog item)
+
+- Documentation only, no code or test change. Both READMEs were shortened in step, and claims were
+  checked against the project's records: who wrote which part of the core, what the code check has
+  actually stopped, how the weekly agent works, and that this snapshot does not yet carry the fixes
+  for the two defects found by independent testing.
+- The 2026-12-13 entry above was shortened.
+- Next: backlog item 1 is unchanged; its pull request is waiting for the owner.
+
+## 2026-12-31 · Follow-up on the reviewer record (same pull request, item 1)
+
+- Outcome: `resolve_manual_review()` now rejects an empty or blank `resolved_by`, with tests. Before
+  this, a review could still be settled with nobody named.
+- Checked by running it: the reviewer and the time are stored, but a notice that arrives after the
+  review still puts the payment back to review and clears both. That was already so before this pull
+  request; it is now the first open item in the backlog.
+- Next: keep a person's decision when a later notice arrives.
