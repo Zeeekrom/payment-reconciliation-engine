@@ -14,6 +14,10 @@
 | **出过的问题和局限** | AI 写的代码通过了 AI 自己写的测试、检查和我的审查，结果还是把本地时间当成 UTC 记了下来；两天后接上接口、真的调用一次才暴露，已修好。影片讲的就是这件事。局限：渠道是模拟的，不能用于生产；T3 查出的 2 个缺陷，这份公开快照只修好了 1 个。 |
 | **用了什么** | Python（FastAPI）· GLM、Claude、GPT 的 API · Azure · Cloudflare · GitHub Actions |
 
+<a href="docs/poster.zh.jpg"><img src="docs/poster.zh.jpg" width="300" alt="一页海报"></a>
+
+**一页海报** · [English](docs/poster.en.jpg)
+
 > [!IMPORTANT]
 > **想看完整的项目材料？** 设计说明、结构图、数据和关键代码都在里面。如果你有我的简历，点简历里的“Project notes”就能直接查看；也可以留个邮箱，我给你开通。
 >

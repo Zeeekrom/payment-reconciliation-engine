@@ -14,6 +14,10 @@ Payment reconciliation for three simulated channels: fixed code alone decides ea
 | **What went wrong, and limits** | AI-written code passed its own AI-written tests, the check and my review, and still logged local time instead of UTC; the first real call through an endpoint, two days later, exposed it, and it was fixed. The film is about it. Limits: the channels are simulated and it is not for production; this public snapshot has the fix for only 1 of the 2 defects T3 found. |
 | **Tools** | Python (FastAPI) · GLM, Claude and GPT APIs · Azure · Cloudflare · GitHub Actions |
 
+<a href="docs/poster.en.jpg"><img src="docs/poster.en.jpg" width="300" alt="One-page poster"></a>
+
+**One-page poster** · [中文](docs/poster.zh.jpg)
+
 > [!IMPORTANT]
 > **Want the full project materials?** Design notes, diagrams, data and selected code. If you have my résumé, click “Project notes” in it to read them; or leave your email and I'll open them for you.
 >

@@ -45,3 +45,9 @@ Newest entry last. Each entry: date · item · outcome · what was learned · su
   review still puts the payment back to review and clears both. That was already so before this pull
   request; it is now the first open item in the backlog.
 - Next: keep a person's decision when a later notice arrives.
+
+## 2026-12-31 · README: one-page poster (not a backlog item)
+
+- Documentation only, no code or test change. A one-page poster in English and Chinese was added to
+  `docs/`, and both READMEs link to it. Its text repeats what the READMEs already say.
+- Next: unchanged, the first open backlog item.
