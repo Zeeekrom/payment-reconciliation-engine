@@ -29,7 +29,7 @@ human-reviewed and approved by Evan).
 from collections import Counter
 from datetime import datetime, timezone
 
-from app.core.db import get_connection, get_payment_state, upsert_payment_state
+from app.core.db import get_connection, get_payment_state, init_db, upsert_payment_state
 from app.core.events import PaymentState, PaymentStatus
 from app.core.validation import NormalizedOutcome
 
@@ -104,14 +104,18 @@ def resolve_manual_review(
         The updated PaymentState
 
     Raises:
-        ValueError: If the order does not exist, its status is not NEEDS_REVIEW, or the
-            decision is invalid
+        ValueError: If the order does not exist, its status is not NEEDS_REVIEW, the
+            decision is invalid, or the reviewer is empty or blank
     """
     if decision not in ("approve_success", "approve_failed"):
         raise ValueError(f"Invalid decision parameter: {decision}. Must be 'approve_success' or 'approve_failed'")
+    # An empty name used to pass, so a review could be settled with nobody on record.
+    if not resolved_by or not resolved_by.strip():
+        raise ValueError("resolved_by must name the reviewer")
 
     conn = get_connection(db_path)
     try:
+        init_db(conn)  # Idempotent; adds the resolved_by/resolved_at columns to databases created earlier
         current_state = get_payment_state(conn, payment_id)
         if current_state is None:
             raise ValueError(f"Order does not exist: {payment_id}")
@@ -120,6 +124,7 @@ def resolve_manual_review(
             raise ValueError(f"Order status is not NEEDS_REVIEW, current status: {current_state.status}")
 
         new_status = PaymentStatus.RECONCILED_SUCCESS if decision == "approve_success" else PaymentStatus.RECONCILED_FAILED
+        resolved_at = datetime.now(timezone.utc)
         new_state = PaymentState(
             payment_id=payment_id,
             status=new_status,
@@ -131,7 +136,10 @@ def resolve_manual_review(
             # adapters by 8-10 hours (depending on the machine's timezone). Mixing two different
             # timezone semantics of timestamps within the same payment_states table would cause
             # incorrect time-difference calculations when investigating payment disputes.
-            last_updated=datetime.now(timezone.utc),
+            last_updated=resolved_at,
+            # Previously resolved_by was accepted but never stored; now record who decided and when.
+            resolved_by=resolved_by,
+            resolved_at=resolved_at,
         )
 
         upsert_payment_state(conn, new_state)
