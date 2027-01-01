@@ -51,3 +51,9 @@ Newest entry last. Each entry: date · item · outcome · what was learned · su
 - Documentation only, no code or test change. A one-page poster in English and Chinese was added to
   `docs/`, and both READMEs link to it. Its text repeats what the READMEs already say.
 - Next: unchanged, the first open backlog item.
+
+## 2027-01-01 · README wording (not a backlog item)
+
+- Documentation only, no code or test change. Both READMEs name the channel adapters and the decision
+  rules under "What I built".
+- Next: unchanged, the first open backlog item.
