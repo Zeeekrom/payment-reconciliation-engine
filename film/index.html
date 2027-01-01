@@ -8,7 +8,7 @@
 <meta property="og:type" content="video.other">
 <meta property="og:title" content="Passed Everything · an engineering investigation">
 <meta property="og:description" content="The code passed its tests, an AI reviewer and a person, and still wrote a time 10 hours off. Recorded live on this project; simulated payments.">
-<meta property="og:image" content="https://zeeekrom.github.io/payment-reconciliation-engine/film/poster.jpg">
+<meta property="og:image" content="https://zeeekrom.github.io/payment-reconciliation-engine/film/preview.jpg">
 <meta property="og:video" content="https://zeeekrom.github.io/payment-reconciliation-engine/film/passed-everything.mp4?v=2">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
@@ -16,7 +16,13 @@
 <style>
   html, body { margin: 0; height: 100%; background: #0B0C0E; }
   body { display: flex; flex-direction: column; }
-  video { flex: 1; width: 100vw; min-height: 0; object-fit: contain; background: #0B0C0E; display: block; }
+  .film { position: relative; flex: 1; min-height: 0; }
+  video { width: 100%; height: 100%; object-fit: contain; background: #0B0C0E; display: block; }
+  .film { container-type: size; }
+  .play { --w: min(100cqw, 177.78cqh); position: absolute; left: calc(50% + var(--w) * .3625); top: calc(50% + var(--w) * .1328); width: max(52px, var(--w) * .125); aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; cursor: pointer;
+    border: 4px solid #fff; border-radius: 50%; background: rgba(12, 14, 18, .55); backdrop-filter: blur(8px); box-shadow: 0 8px 40px rgba(0, 0, 0, .35); }
+  .play:hover { background: rgba(12, 14, 18, .75); } .play[hidden] { display: none; }
+  .play svg { display: block; width: 46%; margin: auto; transform: translateX(8%); fill: #fff; }
   .zk-legal { flex: none; margin: 0; padding: 10px 16px 12px; background: #101215; border-top: 1px solid #2a2e35;
     color: #c3c8cf; font: 13px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
   .zk-legal p { margin: 2px 0; }
@@ -25,7 +31,15 @@
 </style>
 </head>
 <body>
+<div class="film">
 <video src="passed-everything.mp4?v=2" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<button class="play" type="button" aria-label="Play the film" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.5v21L23 12z"/></svg></button>
+<script>
+  const film = document.querySelector("video"), play = document.querySelector(".play");
+  play.hidden = false; play.onclick = () => film.play();
+  film.addEventListener("play", () => { play.hidden = true; });
+</script>
+</div>
 <footer class="zk-legal">
   <p lang="en">© 2026 Payment Reconciliation Engine. All rights reserved. · <a href="terms.html">Terms, licences and privacy</a> · <a href="https://github.com/Zeeekrom/payment-reconciliation-engine">About the project</a></p>
   <p class="zk-credits">Third-party credits (voice, music, fonts, data) are listed in the terms.</p>
